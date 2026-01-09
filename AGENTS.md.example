@@ -1,0 +1,230 @@
+# AGENTS.md Example
+
+This is an example of an AGENTS.md file. Place these files in relevant directories of your codebase to document patterns, conventions, and gotchas for AI agents (and human developers).
+
+## Purpose
+
+AGENTS.md files provide **context-specific documentation** that helps AI agents understand:
+- How code in this directory works
+- Patterns and conventions to follow
+- Common gotchas to avoid
+- Dependencies and relationships
+- Testing requirements
+
+## Location
+
+Place AGENTS.md files in directories where they're most relevant:
+
+```
+your-project/
+├── AGENTS.md                    # Project-wide patterns
+├── src/
+│   ├── components/
+│   │   └── AGENTS.md           # Component patterns
+│   ├── api/
+│   │   └── AGENTS.md           # API patterns
+│   └── database/
+│       └── AGENTS.md           # Database patterns
+```
+
+## Example Content
+
+### Project Root AGENTS.md
+
+```markdown
+# Project-Wide Patterns
+
+## Tech Stack
+- Next.js 14 with App Router
+- TypeScript (strict mode)
+- Tailwind CSS for styling
+- Drizzle ORM for database
+- PostgreSQL database
+
+## Code Organization
+- Components in `src/components/`
+- API routes in `src/app/api/`
+- Database schema in `src/db/schema.ts`
+- Server actions in `src/app/actions.ts`
+
+## Conventions
+- Use server components by default
+- Add 'use client' only when needed (interactivity, hooks)
+- Export types from actions for use in components
+- All database queries use Drizzle ORM
+- Use Tailwind classes, no custom CSS
+
+## Quality Requirements
+- All code must pass: `npm run typecheck`
+- All tests must pass: `npm test`
+- Lint must pass: `npm run lint`
+
+## Common Gotchas
+- Don't forget to run migrations after schema changes
+- Server actions must be in files with 'use server' directive
+- Client components can't import server-only code
+```
+
+### src/components/AGENTS.md
+
+```markdown
+# Component Patterns
+
+## Component Structure
+- One component per file
+- Use TypeScript interfaces for props
+- Export component as default
+- Place in appropriate subdirectory
+
+## Naming Conventions
+- PascalCase for component files: `TaskCard.tsx`
+- Use descriptive names: `TaskPriorityBadge` not `Badge`
+
+## Styling
+- Use Tailwind utility classes
+- Common patterns:
+  - Cards: `rounded-lg border bg-card p-4`
+  - Buttons: `rounded-md bg-primary px-4 py-2 text-primary-foreground`
+  - Inputs: `rounded-md border px-3 py-2`
+
+## State Management
+- Use React hooks (useState, useEffect) for local state
+- Use server actions for data mutations
+- Optimistic updates for better UX
+
+## Testing
+- Every component should have tests in `__tests__/`
+- Test user interactions, not implementation details
+- Use React Testing Library
+
+## Common Gotchas
+- Client components need 'use client' directive at top
+- Don't fetch data in client components - use server components or server actions
+- Remember to handle loading and error states
+```
+
+### src/api/AGENTS.md
+
+```markdown
+# API Patterns
+
+## Route Structure
+- REST-style routes in `src/app/api/`
+- Use Next.js route handlers (GET, POST, PUT, DELETE)
+
+## Request Handling
+- Validate input with Zod schemas
+- Return consistent error format:
+  ```typescript
+  return Response.json({ error: "Message" }, { status: 400 })
+  ```
+
+## Authentication
+- Check auth in every protected route
+- Use middleware for common auth checks
+- Return 401 for unauthorized, 403 for forbidden
+
+## Database Access
+- Use Drizzle ORM for all queries
+- Use transactions for multi-step operations
+- Always handle database errors gracefully
+
+## Response Format
+- Success: `{ data: {...} }`
+- Error: `{ error: "message" }`
+- List: `{ data: [...], total: number }`
+
+## Common Gotchas
+- Always validate request body before using
+- Don't expose internal error details to clients
+- Remember to close database connections
+- Use appropriate HTTP status codes
+```
+
+### src/database/AGENTS.md
+
+```markdown
+# Database Patterns
+
+## Schema Management
+- Schema defined in `schema.ts`
+- Use Drizzle schema syntax
+- Run migrations for all schema changes
+
+## Migrations
+- Generate: `npm run db:generate`
+- Run: `npm run db:migrate`
+- Always use `IF NOT EXISTS` in migrations
+- Test migrations on dev database first
+
+## Query Patterns
+- Use Drizzle query builder, not raw SQL
+- Use `select()` for reads, `insert()` for writes
+- Use `where()` for filtering, `orderBy()` for sorting
+- Use transactions for related changes
+
+## Common Queries
+```typescript
+// Get all tasks
+const tasks = await db.select().from(tasksTable)
+
+// Get task by ID
+const task = await db.select().from(tasksTable).where(eq(tasksTable.id, id))
+
+// Insert task
+const [newTask] = await db.insert(tasksTable).values(data).returning()
+
+// Update task
+await db.update(tasksTable).set(data).where(eq(tasksTable.id, id))
+
+// Delete task
+await db.delete(tasksTable).where(eq(tasksTable.id, id))
+```
+
+## Common Gotchas
+- Always run migrations after schema changes
+- Use `returning()` to get inserted/updated data
+- Remember to add indexes for frequently queried columns
+- Use `IF NOT EXISTS` in migrations to make them idempotent
+```
+
+## When to Update AGENTS.md
+
+Update AGENTS.md when you discover:
+- ✅ Reusable patterns specific to this module
+- ✅ Non-obvious requirements or constraints
+- ✅ Common mistakes to avoid
+- ✅ Dependencies between files
+- ✅ Testing approaches
+
+Don't add:
+- ❌ Story-specific implementation details
+- ❌ Temporary debugging notes
+- ❌ Information that's already in code comments
+- ❌ Obvious conventions (use common sense)
+
+## Benefits
+
+**For AI Agents:**
+- Faster understanding of codebase
+- Fewer mistakes and rework
+- Consistent code patterns
+- Better quality output
+
+**For Human Developers:**
+- Onboarding documentation
+- Reference for patterns
+- Shared knowledge base
+- Living documentation
+
+## Integration with AI Dev Loop
+
+The AI agent in the loop:
+1. Reads AGENTS.md files automatically (if supported by the agent)
+2. Updates AGENTS.md when discovering new patterns
+3. Uses patterns from AGENTS.md in implementation
+4. Keeps AGENTS.md up-to-date as codebase evolves
+
+---
+
+**Note:** Not all AI agents automatically read AGENTS.md files. Some (like Amp) do this natively. For others, you may need to explicitly include "Read AGENTS.md files" in the agent prompt.

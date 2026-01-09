@@ -1,0 +1,103 @@
+{
+  "project": "TaskManager",
+  "branchName": "feature/task-priority",
+  "description": "Task Priority System - Add priority levels to tasks with visual indicators and filtering",
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "Add priority field to database",
+      "description": "As a developer, I need to store task priority in the database so it persists across sessions.",
+      "acceptanceCriteria": [
+        "Add priority column to tasks table with type: 'high' | 'medium' | 'low'",
+        "Set default value to 'medium'",
+        "Generate and run database migration successfully",
+        "Typecheck passes",
+        "All existing tests still pass"
+      ],
+      "priority": 1,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-002",
+      "title": "Display priority indicator on task cards",
+      "description": "As a user, I want to see task priority at a glance so I can identify important tasks quickly.",
+      "acceptanceCriteria": [
+        "Each task card shows a colored priority badge",
+        "Badge colors: red for high, yellow for medium, gray for low",
+        "Priority is visible without hovering or clicking",
+        "Badge is positioned consistently across all task cards",
+        "Typecheck passes",
+        "Verify in browser that badges display correctly"
+      ],
+      "priority": 2,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-003",
+      "title": "Add priority selector to task creation",
+      "description": "As a user, I want to set a task's priority when creating it.",
+      "acceptanceCriteria": [
+        "Priority dropdown in task creation form",
+        "Dropdown shows all three options: High, Medium, Low",
+        "Default selection is 'Medium'",
+        "Selected priority is saved with the task",
+        "Typecheck passes",
+        "Verify in browser that priority can be set during creation"
+      ],
+      "priority": 3,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-004",
+      "title": "Add priority selector to task editing",
+      "description": "As a user, I want to change a task's priority when editing it.",
+      "acceptanceCriteria": [
+        "Priority dropdown in task edit modal/form",
+        "Dropdown shows current priority as selected",
+        "Changes are saved when form is submitted",
+        "Priority badge updates immediately after save",
+        "Typecheck passes",
+        "Verify in browser that priority can be changed"
+      ],
+      "priority": 4,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-005",
+      "title": "Filter tasks by priority",
+      "description": "As a user, I want to filter the task list to see only tasks of a specific priority level.",
+      "acceptanceCriteria": [
+        "Filter dropdown with options: All, High, Medium, Low",
+        "Filter updates the task list immediately",
+        "Filter state persists in URL query parameters",
+        "Empty state message when no tasks match the filter",
+        "Filter works with other filters (if any exist)",
+        "Typecheck passes",
+        "Verify in browser that filtering works correctly"
+      ],
+      "priority": 5,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-006",
+      "title": "Sort tasks by priority",
+      "description": "As a user, I want to sort tasks by priority so I can see high-priority tasks first.",
+      "acceptanceCriteria": [
+        "Add 'Priority' option to sort dropdown (if exists) or create sort controls",
+        "Sorting order: High → Medium → Low",
+        "Within same priority, maintain existing sort order (e.g., by date)",
+        "Sort state persists in URL query parameters",
+        "Typecheck passes",
+        "Verify in browser that sorting works correctly"
+      ],
+      "priority": 6,
+      "passes": false,
+      "notes": ""
+    }
+  ]
+}

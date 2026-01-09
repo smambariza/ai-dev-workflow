@@ -1,0 +1,19 @@
+# AI Dev Workflow - Git Ignore
+
+# Branch tracking (internal state)
+.last-branch
+
+# Archives (optional - uncomment if you don't want to commit archives)
+# archive/
+
+# Temporary files
+*.tmp
+*.log
+.DS_Store
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
